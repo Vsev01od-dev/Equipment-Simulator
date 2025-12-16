@@ -1,0 +1,72 @@
+﻿<Window x:Class="EquipmentSimulator.Desktop.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:EquipmentSimulator.Desktop.Views"
+        mc:Ignorable="d"
+        Title="{Binding Title}" 
+        Height="800" 
+        Width="1200"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <!-- ТОЛЬКО ЭТА СТРОКА, без вложенных ResourceDictionary -->
+        <ResourceDictionary Source="ViewTemplates.xaml"/>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#007ACC" Padding="15">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="🚀" FontSize="24" Margin="0,0,10,0"/>
+                <TextBlock Text="Виртуальная зондовая станция" 
+                           FontSize="20" 
+                           FontWeight="Bold" 
+                           Foreground="White"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Navigation -->
+        <Border Grid.Row="1" Background="#E8E8E8" Padding="10">
+            <StackPanel Orientation="Horizontal">
+                <Button Content="📊 Состояние" 
+                        Command="{Binding ShowEquipmentViewCommand}"
+                        Background="#007ACC" Foreground="White"/>
+                <Button Content="📋 Задания" 
+                        Command="{Binding ShowJobsViewCommand}"
+                        Background="#4CAF50" Foreground="White"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Main Content -->
+        <ContentControl Grid.Row="2" Content="{Binding CurrentViewModel}"/>
+
+        <!-- Status Bar -->
+        <StatusBar Grid.Row="3" Background="#007ACC" Foreground="White">
+            <StatusBarItem>
+                <!-- Обернем в StackPanel для нескольких элементов -->
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Статус: "/>
+                    <TextBlock Text="{Binding CurrentViewModel.Title}"/>
+                </StackPanel>
+            </StatusBarItem>
+
+            <Separator/>
+
+            <StatusBarItem HorizontalAlignment="Right">
+                <!-- Здесь тоже оборачиваем в StackPanel -->
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="{Binding CurrentViewModel.StatusText}"/>
+                </StackPanel>
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</Window>

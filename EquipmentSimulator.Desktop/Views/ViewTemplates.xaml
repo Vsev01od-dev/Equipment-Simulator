@@ -1,0 +1,284 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:viewModels="clr-namespace:EquipmentSimulator.Desktop.ViewModels"
+                    xmlns:converters="clr-namespace:EquipmentSimulator.Desktop.Converters">
+
+    <converters:StringToBrushConverter x:Key="StringToBrushConverter"/>
+
+    <!-- DataTemplate для EquipmentViewModel -->
+    <DataTemplate DataType="{x:Type viewModels:EquipmentViewModel}">
+        <Border Background="White" CornerRadius="10" Padding="20" Margin="10" 
+                BorderBrush="#E0E0E0" BorderThickness="1">
+            <StackPanel>
+                <!-- Заголовок -->
+                <TextBlock Text="ПАНЕЛЬ УПРАВЛЕНИЯ ОБОРУДОВАНИЕМ" 
+                           FontSize="18" FontWeight="Bold" Margin="0,0,0,15"
+                           Foreground="#007ACC"/>
+
+                <!-- Блок статуса -->
+                <Border Background="#F5F5F5" CornerRadius="5" Padding="15" Margin="0,0,0,15">
+                    <StackPanel>
+                        <TextBlock Text="СТАТУС СИСТЕМЫ" FontSize="12" Foreground="#666"/>
+                        <TextBlock Text="{Binding StatusText}" 
+                                   FontSize="20" FontWeight="Bold"
+                                   Margin="0,5,0,0"
+                                   Foreground="{Binding StatusColor, Converter={StaticResource StringToBrushConverter}}"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Блок координат -->
+                <Border Background="#E8F4FD" CornerRadius="5" Padding="15" Margin="0,0,0,15">
+                    <StackPanel>
+                        <TextBlock Text="КООРДИНАТЫ ЗОНДА" FontSize="12" Foreground="#666" Margin="0,0,0,8"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- Координата X -->
+                            <TextBlock Text="X:" Grid.Column="0" FontWeight="Bold" Margin="5,2"/>
+                            <TextBlock Text="{Binding XPosition, StringFormat='{}{0:F2}'}" 
+                                     Grid.Column="1" FontSize="16" Margin="0,2"/>
+                            <TextBlock Text="мм" Grid.Column="1" FontSize="11" Foreground="#666" 
+                                     VerticalAlignment="Bottom" Margin="40,0,0,0"/>
+
+                            <!-- Координата Y -->
+                            <TextBlock Text="Y:" Grid.Column="2" FontWeight="Bold" Margin="15,2,5,2"/>
+                            <TextBlock Text="{Binding YPosition, StringFormat='{}{0:F2}'}" 
+                                     Grid.Column="3" FontSize="16" Margin="0,2"/>
+                            <TextBlock Text="мм" Grid.Column="3" FontSize="11" Foreground="#666" 
+                                     VerticalAlignment="Bottom" Margin="40,0,0,0"/>
+
+                            <!-- Координата Z -->
+                            <TextBlock Text="Z:" Grid.Column="4" FontWeight="Bold" Margin="15,2,5,2"/>
+                            <TextBlock Text="{Binding ZPosition, StringFormat='{}{0:F2}'}" 
+                                     Grid.Column="5" FontSize="16" Margin="0,2"/>
+                            <TextBlock Text="мм" Grid.Column="5" FontSize="11" Foreground="#666" 
+                                     VerticalAlignment="Bottom" Margin="40,0,0,0"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Блок параметров -->
+                <Border Background="#F0F8F0" CornerRadius="5" Padding="15" Margin="0,0,0,15">
+                    <StackPanel>
+                        <TextBlock Text="ПАРАМЕТРЫ СИСТЕМЫ" FontSize="12" Foreground="#666" Margin="0,0,0,8"/>
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Температура -->
+                            <TextBlock Text="Температура:" Grid.Row="0" Grid.Column="0" 
+                                     FontWeight="Bold" Margin="5,2"/>
+                            <TextBlock Text="{Binding Temperature, StringFormat='{}{0:F1}'}" 
+                                     Grid.Row="0" Grid.Column="1" FontSize="16" Margin="0,2"/>
+                            <TextBlock Text="°C" Grid.Row="0" Grid.Column="1" FontSize="11" 
+                                     Foreground="#666" VerticalAlignment="Bottom" Margin="40,0,0,0"/>
+
+                            <!-- Вибрация -->
+                            <TextBlock Text="Вибрация:" Grid.Row="1" Grid.Column="0" 
+                                     FontWeight="Bold" Margin="5,8,5,2"/>
+                            <TextBlock Text="{Binding VibrationLevel, StringFormat='{}{0:F3}'}" 
+                                     Grid.Row="1" Grid.Column="1" FontSize="16" Margin="0,8,0,2"/>
+                            <TextBlock Text="мм/с" Grid.Row="1" Grid.Column="1" FontSize="11" 
+                                     Foreground="#666" VerticalAlignment="Bottom" Margin="40,8,0,0"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Блок управления -->
+                <Border Background="#FFF8F0" CornerRadius="5" Padding="15">
+                    <StackPanel>
+                        <TextBlock Text="УПРАВЛЕНИЕ" FontSize="12" Foreground="#666" Margin="0,0,0,10"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                            <!-- Кнопка запуска -->
+                            <Button Content="▶ ЗАПУСТИТЬ" 
+                                    Command="{Binding StartEquipmentCommand}"
+                                    Background="#4CAF50" Foreground="White"
+                                    Padding="20,10" Margin="5" FontSize="14"
+                                    BorderThickness="0" Cursor="Hand">
+                                <Button.Style>
+                                    <Style TargetType="Button">
+                                        <Setter Property="ToolTip" Value="Запустить оборудование"/>
+                                        <Style.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter Property="Background" Value="#45A049"/>
+                                            </Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
+
+                            <!-- Кнопка остановки -->
+                            <Button Content="⏹ ОСТАНОВИТЬ" 
+                                    Command="{Binding StopEquipmentCommand}"
+                                    Background="#2196F3" Foreground="White"
+                                    Padding="20,10" Margin="5" FontSize="14"
+                                    BorderThickness="0" Cursor="Hand">
+                                <Button.Style>
+                                    <Style TargetType="Button">
+                                        <Setter Property="ToolTip" Value="Остановить оборудование"/>
+                                        <Style.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter Property="Background" Value="#1976D2"/>
+                                            </Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
+
+                            <!-- Кнопка аварийного останова -->
+                            <Button Content="⏺ АВАРИЙНЫЙ СТОП" 
+                                    Command="{Binding EmergencyStopCommand}"
+                                    Background="#F44336" Foreground="White"
+                                    Padding="20,10" Margin="5" FontSize="14"
+                                    BorderThickness="0" Cursor="Hand"
+                                    FontWeight="Bold">
+                                <Button.Style>
+                                    <Style TargetType="Button">
+                                        <Setter Property="ToolTip" Value="Немедленная аварийная остановка"/>
+                                        <Style.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter Property="Background" Value="#D32F2F"/>
+                                            </Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Border>
+    </DataTemplate>
+
+    <!-- DataTemplate для JobsViewModel -->
+    <DataTemplate DataType="{x:Type viewModels:JobsViewModel}">
+        <Border Background="White" CornerRadius="10" Padding="20" Margin="10" 
+                BorderBrush="#E0E0E0" BorderThickness="1">
+            <ScrollViewer>
+                <StackPanel>
+                    <TextBlock Text="УПРАВЛЕНИЕ ЗАДАНИЯМИ" 
+                               FontSize="18" FontWeight="Bold" Margin="0,0,0,15"
+                               Foreground="#007ACC"/>
+
+                    <!-- Статус -->
+                    <Border Background="#F5F5F5" CornerRadius="5" Padding="15" Margin="0,0,0,15">
+                        <StackPanel>
+                            <TextBlock Text="СТАТУС" FontSize="12" Foreground="#666"/>
+                            <TextBlock Text="{Binding StatusText}" 
+                                       FontSize="16" FontWeight="Bold"
+                                       Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Основные кнопки управления -->
+                    <Border Background="#FFF3E0" CornerRadius="5" Padding="15" Margin="0,0,0,15">
+                        <StackPanel>
+                            <TextBlock Text="ОСНОВНЫЕ ДЕЙСТВИЯ" FontSize="12" Foreground="#666" Margin="0,0,0,10"/>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                <Button Content="➕ СОЗДАТЬ ТЕСТОВОЕ ЗАДАНИЕ" 
+                                        Command="{Binding CreateTestJobCommand}"
+                                        Background="#4CAF50" Foreground="White"
+                                        Padding="15,8" Margin="5" FontSize="13"
+                                        BorderThickness="0" Cursor="Hand"/>
+
+                                <Button Content="🔄 ОБНОВИТЬ СПИСОК" 
+                                        Command="{Binding RefreshJobsCommand}"
+                                        Background="#2196F3" Foreground="White"
+                                        Padding="15,8" Margin="5" FontSize="13"
+                                        BorderThickness="0" Cursor="Hand"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Список заданий -->
+                    <Border Background="#F9F9F9" CornerRadius="5" Padding="15" Margin="0,0,0,15">
+                        <StackPanel>
+                            <TextBlock Text="СПИСОК ЗАДАНИЙ" FontSize="14" FontWeight="Bold" 
+                                       Margin="0,0,0,10" Foreground="#333"/>
+
+                            <ListView ItemsSource="{Binding Jobs}" Height="250"
+                                      SelectedItem="{Binding SelectedJob}">
+                                <ListView.View>
+                                    <GridView>
+                                        <GridViewColumn Header="Название" 
+                                                      DisplayMemberBinding="{Binding Name}" 
+                                                      Width="200"/>
+                                        <GridViewColumn Header="Статус" 
+                                                      DisplayMemberBinding="{Binding Status}" 
+                                                      Width="120"/>
+                                        <GridViewColumn Header="Создано" 
+                                                      DisplayMemberBinding="{Binding CreatedAt, StringFormat='{}{0:HH:mm:ss}'}" 
+                                                      Width="100"/>
+                                        <GridViewColumn Header="Точек" 
+                                                      DisplayMemberBinding="{Binding Points.Count}" 
+                                                      Width="60"/>
+                                        <GridViewColumn Header="Описание" 
+                                                      DisplayMemberBinding="{Binding Description}" 
+                                                      Width="250"/>
+                                    </GridView>
+                                </ListView.View>
+                            </ListView>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Управление выбранным заданием -->
+                    <Border Background="#E8F5E8" CornerRadius="5" Padding="15">
+                        <StackPanel>
+                            <TextBlock Text="УПРАВЛЕНИЕ ВЫБРАННЫМ ЗАДАНИЕМ" 
+                                       FontSize="12" Foreground="#666" Margin="0,0,0,10"/>
+
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                <Button Content="▶ ЗАПУСТИТЬ" 
+                                        Command="{Binding StartSelectedJobCommand}"
+                                        Background="#4CAF50" Foreground="White"
+                                        Padding="15,8" Margin="5" FontSize="13"
+                                        BorderThickness="0" Cursor="Hand"/>
+
+                                <Button Content="⏸ ПАУЗА" 
+                                        Command="{Binding PauseSelectedJobCommand}"
+                                        Background="#FF9800" Foreground="White"
+                                        Padding="15,8" Margin="5" FontSize="13"
+                                        BorderThickness="0" Cursor="Hand"/>
+
+                                <Button Content="▶ ВОЗОБНОВИТЬ" 
+                                        Command="{Binding ResumeSelectedJobCommand}"
+                                        Background="#4CAF50" Foreground="White"
+                                        Padding="15,8" Margin="5" FontSize="13"
+                                        BorderThickness="0" Cursor="Hand"/>
+
+                                <Button Content="⏹ ОТМЕНИТЬ" 
+                                        Command="{Binding CancelSelectedJobCommand}"
+                                        Background="#F44336" Foreground="White"
+                                        Padding="15,8" Margin="5" FontSize="13"
+                                        BorderThickness="0" Cursor="Hand"/>
+                            </StackPanel>
+
+                            <TextBlock Text="Выберите задание из списка выше для управления"
+                                       FontSize="11" Foreground="#666" 
+                                       HorizontalAlignment="Center" Margin="0,10,0,0"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+    </DataTemplate>
+</ResourceDictionary>

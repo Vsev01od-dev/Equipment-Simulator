@@ -1,0 +1,42 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+*.cache
+*.vs/
+.vs/
+.vscode/
+
+# Выходные файлы
+/publish/
+*.exe
+*.dll
+*.pdb
+
+# Конфигурационные файлы с секретами
+appsettings.Development.json
+appsettings.Production.json
+*.config
+
+# Служебные файлы Rider
+.idea/
+*.sln.iml
+
+# Служебные файлы VS Code
+.vscode/
+
+# Временные файлы
+*.tmp
+*.temp
+
+# Логи
+*.log
+*.txt
+
+# NuGet
+packages/
+*.nupkg
+
+# Резервные копии
+*.bak
